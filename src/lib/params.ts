@@ -63,6 +63,14 @@ export function requireString(raw: unknown, name: string): string {
     return raw.trim();
 }
 
+/** Requires a non-empty string and preserves its exact whitespace. */
+export function requireExactString(raw: unknown, name: string): string {
+    if (typeof raw !== 'string' || raw.trim().length === 0) {
+        throw new Error(`${name} must be a non-empty string`);
+    }
+    return raw;
+}
+
 /** Requires a positive integer id. */
 export function requireId(raw: unknown, name: string): number {
     if (typeof raw !== 'number' || !Number.isInteger(raw) || raw <= 0) {

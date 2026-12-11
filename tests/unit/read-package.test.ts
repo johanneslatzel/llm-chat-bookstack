@@ -13,6 +13,9 @@ describe('BookstackReadToolPackage', () => {
             'bookstack_list',
             'bookstack_get',
             'bookstack_export',
+            'bookstack_page_read',
+            'bookstack_page_outline',
+            'bookstack_recent_changes',
         ]);
     });
 });

@@ -9,8 +9,8 @@ import {
     projectItems,
     serializeResponse,
     SUMMARY_FIELDS,
-} from '../../src/tools/output.js';
-import type { OutputItem, ResponseMeta } from '../../src/tools/output.js';
+} from '../../src/lib/output.js';
+import type { OutputItem, ResponseMeta } from '../../src/lib/output.js';
 
 const META: ResponseMeta = { entity: 'book', total: 3 };
 

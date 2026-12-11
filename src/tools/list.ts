@@ -5,9 +5,9 @@ import {
     ToolParameters,
 } from '@johannes.latzel/llm-chat-tool';
 import type { BookstackToolConfig } from '../lib/config.js';
-import { BookstackTool } from './base.js';
-import { OutputFormat, OutputView, SUMMARY_FIELDS, projectItems } from './output.js';
-import type { ResponseMeta } from './output.js';
+import { BookstackTool } from './tool.js';
+import { OutputFormat, OutputView, SUMMARY_FIELDS, projectItems } from '../lib/output.js';
+import type { ResponseMeta } from '../lib/output.js';
 import {
     optionalInteger,
     optionalNonNegativeInt,
@@ -16,8 +16,8 @@ import {
     readOutputProperties,
     requireString,
     stringListProperty,
-} from './params.js';
-import { outputArguments, responseItems, responseTotal } from './response.js';
+} from '../lib/params.js';
+import { outputArguments, responseItems, responseTotal } from '../lib/response.js';
 
 /** Maximum records the BookStack list endpoint accepts per request. */
 const LIST_MAX_COUNT = 500;

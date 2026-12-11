@@ -25,6 +25,13 @@ export function fakeClient(overrides: Record<string, unknown> = {}): BookstackCl
             raw_html: '<p>x</p>',
             markdown: '# x',
         })),
+        getPageDetail: vi.fn(async () => ({
+            id: 1,
+            name: 'page',
+            html: '<p>x</p>',
+            raw_html: '<p>x</p>',
+            markdown: '# x',
+        })),
         create: vi.fn(async () => ({ id: 2 })),
         update: vi.fn(async () => ({ id: 2 })),
         remove: vi.fn(async () => undefined),

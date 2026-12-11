@@ -11,8 +11,8 @@ import {
     TRUNCATION_MARKER,
     TRUNCATION_RESERVE_CHARS,
     serializeResponse,
-} from './output.js';
-import type { SerializeRequest } from './output.js';
+} from '../lib/output.js';
+import type { SerializeRequest } from '../lib/output.js';
 
 /** Shared base for BookStack tools. */
 export abstract class BookstackTool extends Tool {

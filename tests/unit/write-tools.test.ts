@@ -4,7 +4,7 @@ import { BookstackExportTool } from '../../src/tools/export.js';
 import { BookstackCreateTool } from '../../src/tools/create.js';
 import { BookstackUpdateTool } from '../../src/tools/update.js';
 import { BookstackDeleteTool } from '../../src/tools/delete.js';
-import { buildTags } from '../../src/tools/params.js';
+import { buildTags } from '../../src/lib/params.js';
 import { TOOL_CONFIG, expectError, fakeClient, run } from '../helper/tools.js';
 
 describe('export tool', () => {

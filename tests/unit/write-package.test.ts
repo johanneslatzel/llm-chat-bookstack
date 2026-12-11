@@ -12,6 +12,12 @@ describe('BookstackWriteToolPackage', () => {
             'bookstack_create',
             'bookstack_update',
             'bookstack_delete',
+            'bookstack_page_edit',
+            'bookstack_page_append',
+            'bookstack_move',
+            'bookstack_shelf_add_books',
+            'bookstack_shelf_remove_books',
+            'bookstack_shelf_order_books',
         ]);
     });
 });

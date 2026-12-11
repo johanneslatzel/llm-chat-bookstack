@@ -7,8 +7,8 @@ import {
     ToolParameters,
 } from '@johannes.latzel/llm-chat-tool';
 import type { BookstackToolConfig } from '../lib/config.js';
-import { BookstackTool } from './base.js';
-import { parseEntity, parseExportFormat, requireId } from './params.js';
+import { BookstackTool } from './tool.js';
+import { parseEntity, parseExportFormat, requireId } from '../lib/params.js';
 
 /** Exports a BookStack book, chapter, or page. */
 export class BookstackExportTool extends BookstackTool {

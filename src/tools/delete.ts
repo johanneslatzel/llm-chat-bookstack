@@ -6,8 +6,8 @@ import {
     ToolParameters,
 } from '@johannes.latzel/llm-chat-tool';
 import type { BookstackToolConfig } from '../lib/config.js';
-import { BookstackTool } from './base.js';
-import { parseEntity, requireId } from './params.js';
+import { BookstackTool } from './tool.js';
+import { parseEntity, requireId } from '../lib/params.js';
 
 /** Deletes a BookStack entity. */
 export class BookstackDeleteTool extends BookstackTool {

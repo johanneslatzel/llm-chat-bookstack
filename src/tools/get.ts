@@ -5,10 +5,10 @@ import {
     ToolParameters,
 } from '@johannes.latzel/llm-chat-tool';
 import type { BookstackToolConfig } from '../lib/config.js';
-import { BookstackTool } from './base.js';
-import { OutputFormat, OutputView, SUMMARY_FIELDS, projectItems } from './output.js';
-import { parseEntity, readOutputProperties, requireId } from './params.js';
-import { outputArguments } from './response.js';
+import { BookstackTool } from './tool.js';
+import { OutputFormat, OutputView, SUMMARY_FIELDS, projectItems } from '../lib/output.js';
+import { parseEntity, readOutputProperties, requireId } from '../lib/params.js';
+import { outputArguments } from '../lib/response.js';
 
 /** Reads one BookStack entity. */
 export class BookstackGetTool extends BookstackTool {

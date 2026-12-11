@@ -15,8 +15,8 @@ BookStack read and write tools for llm-chat.
 
 ## Features
 
-- Read tools: search, list, get, and export
-- Write tools: create, update, and delete
+- Read tools: search with text previews, list, get, export, chunked page reading, page outlines, and recent changes
+- Write tools: create, update, delete, page/chapter moves, shelf book add/remove/order, exact-match page editing, and section-aware page insertion
 - Output control with `view`, `fields`, `omit`, `format`, and `pretty`; `max_items` on search and list
 
 ## Prerequisites

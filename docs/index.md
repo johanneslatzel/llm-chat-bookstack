@@ -1,6 +1,6 @@
 # Overview
 
-`llm-chat-bookstack` exposes BookStack REST tools for search, list, get, create, update, and delete across books, chapters, pages, and shelves, plus export for books, chapters, and pages. The REST client comes from `@johannes.latzel/bookstack-client`.
+`llm-chat-bookstack` exposes BookStack REST tools for search, list, get, create, update, and delete, plus export, chunked page reading, page outlines, recent changes, page/chapter moves, shelf book add/remove/order, and exact-match page editing and insertion. Search, list, get, create, update and delete cover books, chapters, pages and shelves, except that search does not support shelves. The REST client comes from `@johannes.latzel/bookstack-client`.
 
 ## Navigation
 

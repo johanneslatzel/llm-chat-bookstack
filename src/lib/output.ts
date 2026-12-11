@@ -37,7 +37,7 @@ export const SUMMARY_FIELDS: Record<Entity, readonly string[]> = {
 };
 
 /** Summary fields used for `bookstack_search` results. */
-export const SEARCH_SUMMARY_FIELDS: readonly string[] = ['id', 'name', 'type'];
+export const SEARCH_SUMMARY_FIELDS: readonly string[] = ['id', 'name', 'type', 'preview'];
 
 /** Indentation used for pretty JSON output. */
 export const JSON_INDENT = 2;

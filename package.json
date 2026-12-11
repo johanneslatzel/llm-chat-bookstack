@@ -1,6 +1,6 @@
 {
     "name": "@johannes.latzel/llm-chat-bookstack",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "BookStack read and write tools for llm-chat",
     "license": "MIT",
     "files": ["dist/", "README.md", "LICENSE"],
@@ -35,7 +35,7 @@
     },
     "lint-staged": {"src/**/*.ts": ["prettier --write", "eslint --max-warnings 0 --no-warn-ignored", "vitest related --run"]},
     "dependencies": {
-        "@johannes.latzel/bookstack-client": "^0.1.0",
+        "@johannes.latzel/bookstack-client": "^0.2.0",
         "@johannes.latzel/env": "^0.1.0",
         "@johannes.latzel/llm-chat-tool": "^0.1.0"
     },

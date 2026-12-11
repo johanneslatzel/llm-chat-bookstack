@@ -5,9 +5,9 @@ import {
     ToolParameters,
 } from '@johannes.latzel/llm-chat-tool';
 import type { BookstackToolConfig } from '../lib/config.js';
-import { BookstackTool } from './base.js';
-import { hasFields, parseEntity, requireId } from './params.js';
-import { buildPayload, writeProperties } from './write-payload.js';
+import { BookstackTool } from './tool.js';
+import { hasFields, parseEntity, requireId } from '../lib/params.js';
+import { buildPayload, writeProperties } from '../lib/write-payload.js';
 
 /** Updates a BookStack entity. */
 export class BookstackUpdateTool extends BookstackTool {

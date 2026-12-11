@@ -126,6 +126,7 @@ describe('read output control', () => {
                 page: 1,
                 count: 20,
                 total: 1,
+                preview_chars: 200,
                 returned: 1,
                 truncated: false,
                 omitted: 0,
@@ -135,6 +136,7 @@ describe('read output control', () => {
             id: 1,
             name: 'P',
             type: 'page',
+            preview: 'x',
         });
         expect(result.result).not.toContain('preview_html');
     });

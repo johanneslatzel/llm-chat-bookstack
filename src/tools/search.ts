@@ -5,16 +5,17 @@ import {
     ToolParameters,
 } from '@johannes.latzel/llm-chat-tool';
 import type { BookstackToolConfig } from '../lib/config.js';
-import { BookstackTool } from './base.js';
-import { OutputFormat, OutputView, SEARCH_SUMMARY_FIELDS, projectItems } from './output.js';
-import type { ResponseMeta } from './output.js';
+import { BookstackTool } from './tool.js';
+import { OutputFormat, OutputView, SEARCH_SUMMARY_FIELDS, projectItems } from '../lib/output.js';
+import type { ResponseMeta } from '../lib/output.js';
 import {
     optionalInteger,
     optionalPositiveInt,
     readOutputProperties,
     requireString,
-} from './params.js';
-import { outputArguments, responseItems, responseTotal } from './response.js';
+} from '../lib/params.js';
+import { previewFromHtml } from '../lib/page-source.js';
+import { outputArguments, responseItems, responseTotal } from '../lib/response.js';
 
 /** Content types accepted by the BookStack search filter. */
 export enum SearchType {
@@ -31,6 +32,12 @@ const SEARCH_DEFAULT_COUNT = 20;
 
 /** Default search result page. */
 const SEARCH_DEFAULT_PAGE = 1;
+
+/** Default characters in a search preview. */
+const PREVIEW_DEFAULT_CHARS = 200;
+
+/** Maximum characters in a search preview. */
+const PREVIEW_MAX_CHARS = 2000;
 
 function parseSearchTypes(raw: unknown): SearchType[] | undefined {
     if (raw === undefined) return undefined;
@@ -76,6 +83,9 @@ export class BookstackSearchTool extends BookstackTool {
                     count: optionalInteger(
                         `Results per page, 1-${SEARCH_MAX_COUNT} (default ${SEARCH_DEFAULT_COUNT}).`,
                     ),
+                    preview_chars: optionalInteger(
+                        `Preview length in characters, 1-${PREVIEW_MAX_CHARS} (default ${PREVIEW_DEFAULT_CHARS}).`,
+                    ),
                     ...readOutputProperties(),
                     max_items: optionalInteger('Maximum items to return after fetching.'),
                 },
@@ -95,11 +105,19 @@ export class BookstackSearchTool extends BookstackTool {
             if (count !== undefined && count > SEARCH_MAX_COUNT) {
                 throw new Error(`count must be at most ${SEARCH_MAX_COUNT}`);
             }
+            const previewChars =
+                optionalPositiveInt(args.preview_chars, 'preview_chars') ?? PREVIEW_DEFAULT_CHARS;
+            if (previewChars > PREVIEW_MAX_CHARS) {
+                throw new Error(`preview_chars must be at most ${PREVIEW_MAX_CHARS}`);
+            }
             const searchQuery = types === undefined ? query : `${query} {type:${types.join('|')}}`;
             const output = outputArguments(args, OutputView.Summary, OutputFormat.Jsonl);
             const response = await this.client.search(searchQuery, { page, count });
             if (output.view === OutputView.Raw) return this.success(response);
-            const items = responseItems(response);
+            const items = responseItems(response).map((item) => {
+                const preview = previewFromHtml(item['preview_html'], previewChars);
+                return preview === undefined ? item : { ...item, preview };
+            });
             const projection = projectItems(
                 items,
                 output.view,
@@ -112,6 +130,7 @@ export class BookstackSearchTool extends BookstackTool {
                 page: page ?? SEARCH_DEFAULT_PAGE,
                 count: count ?? SEARCH_DEFAULT_COUNT,
                 total: responseTotal(response, items.length),
+                preview_chars: previewChars,
             };
             if (types !== undefined) meta['types'] = types.join('|');
             return this.structured({
